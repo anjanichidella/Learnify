@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subject Practice Tests | LEARNIFY</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+<header class="site-header dashboard-header">
+  <a class="brand" href="subjects.html">
+    <span class="brand-mark">L</span>
+    <span>LEARNIFY</span>
+  </a>
+
+  <nav class="nav-links">
+    <a href="subjects.html">Subjects</a>
+    <a class="active" href="tests.html">Practice test</a>
+    <button class="text-button" onclick="logout()">Log out</button>
+  </nav>
+</header>
+
+<main class="quiz-main">
+
+  <div class="quiz-heading">
+    <div>
+      <span class="eyebrow">CHECK YOUR UNDERSTANDING</span>
+      <h1>Subject-wise practice tests</h1>
+      <p>Choose a subject and test your knowledge.</p>
+    </div>
+    <div class="quiz-meta">
+      <span>10 QUESTIONS</span>
+      <strong>Untimed</strong>
+    </div>
+  </div>
+
+  <!-- SUBJECT SELECTION -->
+
+  <section id="subjectSelection">
+    <h2 class="module-section-title">Choose your subject</h2>
+
+    <div class="concept-grid">
+
+      <div class="concept-card">
+        <h3>Mathematics</h3>
+        <p>Numbers, algebra, geometry and basic calculations.</p>
+        <button class="btn btn-primary" onclick="startTest('math')">
+          Start Test →
+        </button>
+      </div>
+
+      <div class="concept-card">
+        <h3>Physics</h3>
+        <p>Motion, force, energy, light and electricity.</p>
+        <button class="btn btn-primary" onclick="startTest('physics')">
+          Start Test →
+        </button>
+      </div>
+
+      <div class="concept-card">
+        <h3>Chemistry</h3>
+        <p>Atoms, molecules, elements and chemical reactions.</p>
+        <button class="btn btn-primary" onclick="startTest('chemistry')">
+          Start Test →
+        </button>
+      </div>
+
+      <div class="concept-card">
+        <h3>Logical Reasoning</h3>
+        <p>Series, coding, directions and logical puzzles.</p>
+        <button class="btn btn-primary" onclick="startTest('reasoning')">
+          Start Test →
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- QUIZ AREA -->
+
+  <section id="quizArea" hidden>
+
+    <div class="quiz-heading">
+      <div>
+        <span class="eyebrow">YOUR SELECTED SUBJECT</span>
+        <h2 id="subjectTitle">Mathematics Test</h2>
+        <p>Choose one correct answer for each question.</p>
+      </div>
+      <button class="btn btn-secondary" onclick="backToSubjects()">
+        ← Subjects
+      </button>
+    </div>
+
+    <div class="quiz-progress-wrap">
+      <div class="quiz-progress-label">
+        <span>Questions answered</span>
+        <strong id="answeredCount">0 / 10</strong>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <form id="quizForm">
+      <div id="questionsContainer"></div>
+
+      <div class="quiz-submit-row">
+        <p id="quizMessage" class="form-message" aria-live="polite">
+          Answer all questions before submitting.
+        </p>
+
+        <button class="btn btn-primary" type="submit">
+          Submit answers →
+        </button>
+      </div>
+    </form>
+
+  </section>
+
+  <!-- RESULT AREA -->
+
+  <section class="result-card" id="resultCard" hidden>
+    <span class="eyebrow">YOUR RESULT</span>
+    <h2 id="resultTitle">Test completed</h2>
+    <p id="resultText"></p>
+
+    <div class="result-actions">
+      <button class="btn btn-primary" onclick="retakeTest()">
+        Try Again
+      </button>
+
+      <button class="btn btn-secondary" onclick="backToSubjects()">
+        Choose Another Subject
+      </button>
+    </div>
+
+    <div id="answerReview"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer dashboard-footer">
+  <span>LEARNIFY Learning Platform</span>
+  <span>Practice regularly and improve every day.</span>
+</footer>
+
+<script>
+
+  // LOGIN CHECK
+
+  if (localStorage.getItem("LEARNIFYLoggedIn") !== "true") {
+    window.location.href = "signin.html";
+  }
+
+  // SUBJECT QUESTION DATABASE
+
+  const questionBank = {
+
+    math: {
+      title: "Mathematics",
+      questions: [
+        {
+          q: "What is 12 × 8?",
+          options: ["86", "96", "108"],
+          answer: 1,
+          explanation: "12 × 8 = 96."
+        },
+        {
+          q: "Which of these is a prime number?",
+          options: ["21", "27", "29"],
+          answer: 2,
+          explanation: "29 has only two factors: 1 and 29."
+        },
+        {
+          q: "What is 25% of 200?",
+          options: ["25", "50", "75"],
+          answer: 1,
+          explanation: "25/100 × 200 = 50."
+        },
+        {
+          q: "What is the value of 5²?",
+          options: ["10", "20", "25"],
+          answer: 2,
+          explanation: "5² = 5 × 5 = 25."
+        },
+        {
+          q: "Simplify: 15 + 5 × 2",
+          options: ["40", "25", "30"],
+          answer: 1,
+          explanation: "Multiplication first: 15 + 10 = 25."
+        },
+        {
+          q: "What is the perimeter of a square with side 4 cm?",
+          options: ["16 cm", "12 cm", "8 cm"],
+          answer: 0,
+          explanation: "Perimeter = 4 × side = 16 cm."
+        },
+        {
+          q: "Which fraction is equal to 0.5?",
+          options: ["1/4", "1/2", "3/4"],
+          answer: 1,
+          explanation: "0.5 = 5/10 = 1/2."
+        },
+        {
+          q: "Solve: x + 7 = 15",
+          options: ["6", "7", "8"],
+          answer: 2,
+          explanation: "x = 15 − 7 = 8."
+        },
+        {
+          q: "What is the LCM of 4 and 6?",
+          options: ["12", "18", "24"],
+          answer: 0,
+          explanation: "12 is the smallest common multiple."
+        },
+        {
+          q: "What is the square root of 81?",
+          options: ["7", "8", "9"],
+          answer: 2,
+          explanation: "9 × 9 = 81."
+        }
+      ]
+    },
+
+    physics: {
+      title: "Physics",
+      questions: [
+        {
+          q: "What is the SI unit of force?",
+          options: ["Joule", "Newton", "Watt"],
+          answer: 1,
+          explanation: "Force is measured in newtons (N)."
+        },
+        {
+          q: "Which instrument measures temperature?",
+          options: ["Thermometer", "Barometer", "Ammeter"],
+          answer: 0,
+          explanation: "A thermometer measures temperature."
+        },
+        {
+          q: "Which energy is associated with motion?",
+          options: ["Potential", "Chemical", "Kinetic"],
+          answer: 2,
+          explanation: "Moving objects possess kinetic energy."
+        },
+        {
+          q: "What is the SI unit of work?",
+          options: ["Joule", "Newton", "Metre"],
+          answer: 0,
+          explanation: "Work is measured in joules (J)."
+        },
+        {
+          q: "Which force pulls objects towards Earth?",
+          options: ["Friction", "Gravity", "Magnetic force"],
+          answer: 1,
+          explanation: "Gravity attracts objects towards Earth."
+        },
+        {
+          q: "Which device is used to measure electric current?",
+          options: ["Voltmeter", "Thermometer", "Ammeter"],
+          answer: 2,
+          explanation: "An ammeter measures electric current."
+        },
+        {
+          q: "Light travels fastest through:",
+          options: ["Vacuum", "Water", "Glass"],
+          answer: 0,
+          explanation: "Light travels fastest in a vacuum."
+        },
+        {
+          q: "Which is a source of renewable energy?",
+          options: ["Coal", "Solar energy", "Petrol"],
+          answer: 1,
+          explanation: "Solar energy is naturally replenished."
+        },
+        {
+          q: "Sound cannot travel through:",
+          options: ["Water", "Air", "Vacuum"],
+          answer: 2,
+          explanation: "Sound needs a medium to travel."
+        },
+        {
+          q: "What is the SI unit of power?",
+          options: ["Watt", "Joule", "Newton"],
+          answer: 0,
+          explanation: "Power is measured in watts (W)."
+        }
+      ]
+    },
+
+    chemistry: {
+      title: "Chemistry",
+      questions: [
+        {
+          q: "What is the chemical symbol for oxygen?",
+          options: ["O", "Ox", "Oy"],
+          answer: 0,
+          explanation: "The chemical symbol for oxygen is O."
+        },
+        {
+          q: "What is the chemical formula of water?",
+          options: ["CO2", "H2O", "O2"],
+          answer: 1,
+          explanation: "Water contains two hydrogen atoms and one oxygen atom."
+        },
+        {
+          q: "A substance with pH below 7 is generally:",
+          options: ["Basic", "Neutral", "Acidic"],
+          answer: 2,
+          explanation: "Acids have pH values below 7."
+        },
+        {
+          q: "Which particle has a negative charge?",
+          options: ["Electron", "Proton", "Neutron"],
+          answer: 0,
+          explanation: "Electrons carry a negative charge."
+        },
+        {
+          q: "Which gas do plants use during photosynthesis?",
+          options: ["Oxygen", "Carbon dioxide", "Nitrogen"],
+          answer: 1,
+          explanation: "Plants use carbon dioxide during photosynthesis."
+        },
+        {
+          q: "Which of these is a metal?",
+          options: ["Sulphur", "Oxygen", "Iron"],
+          answer: 2,
+          explanation: "Iron is a metal."
+        },
+        {
+          q: "What is the common name of sodium chloride?",
+          options: ["Common salt", "Baking soda", "Sugar"],
+          answer: 0,
+          explanation: "Sodium chloride is common table salt."
+        },
+        {
+          q: "Which method separates insoluble solids from liquids?",
+          options: ["Evaporation", "Filtration", "Melting"],
+          answer: 1,
+          explanation: "Filtration separates insoluble solids from liquids."
+        },
+        {
+          q: "Which state of matter has a fixed shape and volume?",
+          options: ["Gas", "Liquid", "Solid"],
+          answer: 2,
+          explanation: "Solids have a fixed shape and volume."
+        },
+        {
+          q: "What is the atomic number equal to?",
+          options: ["Number of protons", "Number of neutrons", "Number of shells"],
+          answer: 0,
+          explanation: "Atomic number is the number of protons in an atom."
+        }
+      ]
+    },
+
+    reasoning: {
+      title: "Logical Reasoning",
+      questions: [
+        {
+          q: "Find the next number: 2, 4, 6, 8, __",
+          options: ["9", "10", "12"],
+          answer: 1,
+          explanation: "The series increases by 2."
+        },
+        {
+          q: "Find the next letter: A, C, E, G, __",
+          options: ["H", "J", "I"],
+          answer: 2,
+          explanation: "One letter is skipped each time. The answer is I."
+        },
+        {
+          q: "Which one is different?",
+          options: ["Apple", "Mango", "Carrot"],
+          answer: 2,
+          explanation: "Carrot is a vegetable; the others are fruits."
+        },
+        {
+          q: "If CAT is coded as DBU, how is DOG coded?",
+          options: ["EPH", "EOG", "FPH"],
+          answer: 0,
+          explanation: "Each letter moves forward by one position."
+        },
+        {
+          q: "You face North and turn right. Which direction do you face?",
+          options: ["West", "East", "South"],
+          answer: 1,
+          explanation: "The right side of North is East."
+        },
+        {
+          q: "A is the brother of B. B is the sister of C. A is C's:",
+          options: ["Brother", "Father", "Uncle"],
+          answer: 0,
+          explanation: "A and C are siblings; A is C's brother."
+        },
+        {
+          q: "Complete the analogy: Bird : Fly :: Fish : __",
+          options: ["Walk", "Swim", "Run"],
+          answer: 1,
+          explanation: "Birds fly and fish swim."
+        },
+        {
+          q: "Find the next number: 3, 6, 12, 24, __",
+          options: ["36", "42", "48"],
+          answer: 2,
+          explanation: "Each number is multiplied by 2."
+        },
+        {
+          q: "Which number is odd?",
+          options: ["18", "21", "30"],
+          answer: 1,
+          explanation: "21 is not divisible by 2."
+        },
+        {
+          q: "If today is Monday, what day will it be after 3 days?",
+          options: ["Wednesday", "Thursday", "Friday"],
+          answer: 1,
+          explanation: "Tuesday, Wednesday, Thursday."
+        }
+      ]
+    }
+
+  };
+
+  let currentSubject = "";
+  let currentQuestions = [];
+
+  const quizForm = document.getElementById("quizForm");
+  const questionsContainer = document.getElementById("questionsContainer");
+
+  // START SELECTED SUBJECT TEST
+
+  function startTest(subject) {
+
+    currentSubject = subject;
+    currentQuestions = questionBank[subject].questions;
+
+    document.getElementById("subjectSelection").hidden = true;
+    document.getElementById("resultCard").hidden = true;
+    document.getElementById("quizArea").hidden = false;
+
+    document.getElementById("subjectTitle").textContent =
+      questionBank[subject].title + " Practice Test";
+
+    quizForm.reset();
+
+    document.getElementById("answeredCount").textContent = "0 / 10";
+    document.getElementById("progressFill").style.width = "0%";
+
+    document.getElementById("quizMessage").textContent =
+      "Answer all questions before submitting.";
+    document.getElementById("quizMessage").className = "form-message";
+
+    renderQuestions();
+
+    document.getElementById("quizArea").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+
+  // DISPLAY QUESTIONS
+
+  function renderQuestions() {
+
+    questionsContainer.innerHTML = "";
+
+    currentQuestions.forEach((question, index) => {
+
+      const questionCard = document.createElement("section");
+      questionCard.className = "question-card";
+
+      let optionsHTML = "";
+
+      question.options.forEach((option, optionIndex) => {
+
+        optionsHTML += `
+          <label>
+            <input
+              type="radio"
+              name="q${index}"
+              value="${optionIndex}"
+              required
+            >
+            <span>${option}</span>
+          </label>
+        `;
+
+      });
+
+      questionCard.innerHTML = `
+        <div class="question-top">
+          <span>QUESTION ${String(index + 1).padStart(2, "0")}</span>
+          <span class="question-subject">${questionBank[currentSubject].title.toUpperCase()}</span>
+        </div>
+
+        <h3>${question.q}</h3>
+
+        <div class="options">
+          ${optionsHTML}
+        </div>
+      `;
+
+      questionsContainer.appendChild(questionCard);
+
+    });
+
+  }
+
+  // UPDATE PROGRESS
+
+  quizForm.addEventListener("change", function() {
+
+    const answered = currentQuestions.filter((question, index) => {
+      return quizForm.querySelector(`input[name="q${index}"]:checked`);
+    }).length;
+
+    document.getElementById("answeredCount").textContent =
+      answered + " / 10";
+
+    document.getElementById("progressFill").style.width =
+      (answered / 10 * 100) + "%";
+
+  });
+
+  // SUBMIT TEST
+
+  quizForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let score = 0;
+    let unanswered = [];
+
+    currentQuestions.forEach((question, index) => {
+
+      const selected = quizForm.querySelector(
+        `input[name="q${index}"]:checked`
+      );
+
+      if (!selected) {
+        unanswered.push(index);
+      }
+
+    });
+
+    if (unanswered.length > 0) {
+
+      const message = document.getElementById("quizMessage");
+
+      message.textContent =
+        "Please answer all " + unanswered.length +
+        " remaining question(s).";
+
+      message.className = "form-message error-message";
+
+      const firstMissing = quizForm.querySelector(
+        `input[name="q${unanswered[0]}"]`
+      );
+
+      firstMissing.closest(".question-card").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+      return;
+
+    }
+
+    // CALCULATE SCORE
+
+    currentQuestions.forEach((question, index) => {
+
+      const selected = quizForm.querySelector(
+        `input[name="q${index}"]:checked`
+      );
+
+      if (Number(selected.value) === question.answer) {
+        score++;
+      }
+
+    });
+
+    // SAVE RESULT
+
+    localStorage.setItem("LEARNIFYLastScore", score);
+    localStorage.setItem("LEARNIFYLastSubject", currentSubject);
+
+    // SHOW RESULT
+
+    document.getElementById("quizArea").hidden = true;
+
+    const resultCard = document.getElementById("resultCard");
+    resultCard.hidden = false;
+
+    document.getElementById("resultTitle").textContent =
+      score >= 8 ? "Excellent work!" :
+      score >= 5 ? "Good effort!" : "Keep practising!";
+
+    document.getElementById("resultText").textContent =
+      "You scored " + score + " out of 10 in " +
+      questionBank[currentSubject].title + ".";
+
+    // ANSWER REVIEW
+
+    let reviewHTML = `
+      <h3 style="margin-top:25px;">Answer Review</h3>
+    `;
+
+    currentQuestions.forEach((question, index) => {
+
+      const selected = quizForm.querySelector(
+        `input[name="q${index}"]:checked`
+      );
+
+      const isCorrect =
+        Number(selected.value) === question.answer;
+
+      reviewHTML += `
+        <div class="question-card">
+          <h3>Q${index + 1}. ${question.q}</h3>
+          <p>
+            Your answer:
+            <strong>${question.options[Number(selected.value)]}</strong>
+          </p>
+          <p>
+            Correct answer:
+            <strong>${question.options[question.answer]}</strong>
+          </p>
+          <p>
+            ${isCorrect ? "✓ Correct" : "✗ Incorrect"}
+          </p>
+          <p>${question.explanation}</p>
+        </div>
+      `;
+
+    });
+
+    document.getElementById("answerReview").innerHTML = reviewHTML;
+
+    resultCard.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  });
+
+  // RETAKE SAME TEST
+
+  function retakeTest() {
+    startTest(currentSubject);
+  }
+
+  // BACK TO SUBJECT SELECTION
+
+  function backToSubjects() {
+
+    document.getElementById("quizArea").hidden = true;
+    document.getElementById("resultCard").hidden = true;
+    document.getElementById("subjectSelection").hidden = false;
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  }
+
+  // LOGOUT
+
+  function logout() {
+    localStorage.removeItem("LEARNIFYLoggedIn");
+    window.location.href = "signin.html";
+  }
+
+</script>
+
+</body>
+</html>

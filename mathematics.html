@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mathematics Module | LEARNIFY</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .chapter-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chapter-card h3 {
+      margin: 0;
+      color: #1e293b;
+    }
+
+    .chapter-card p {
+      color: #64748b;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .concept-example {
+      background: #eff6ff;
+      padding: 12px;
+      border-radius: 8px;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .chapter-pdf-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .chapter-pdf-actions a {
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .pdf-view-btn {
+      background: #2563eb;
+      color: white;
+    }
+
+    .pdf-download-btn {
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+    }
+
+    .chapter-preview {
+      margin-top: 5px;
+    }
+
+    .chapter-preview summary {
+      color: #2563eb;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .chapter-preview iframe {
+      width: 100%;
+      height: 350px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+
+    .syllabus-info {
+      margin: 20px 0;
+      color: #64748b;
+    }
+
+    @media(max-width:600px) {
+      .chapter-pdf-actions a {
+        flex: 1;
+      }
+
+      .chapter-preview iframe {
+        height: 280px;
+      }
+    }
+  </style>
+</head>
+
+<body class="dashboard-page">
+
+<header class="site-header dashboard-header">
+  <a class="brand" href="subjects.html">
+    <span class="brand-mark">L</span>
+    <span>LEARNIFY</span>
+  </a>
+
+  <nav class="nav-links">
+    <a class="active" href="subjects.html">Modules</a>
+    <a href="tests.html">Practice test</a>
+    <button class="text-button" onclick="logout()">Log out</button>
+  </nav>
+</header>
+
+<main class="module-main">
+
+  <section class="module-hero">
+    <span class="eyebrow">LEARNIFY LEARNING MODULE</span>
+    <h1>Mathematics</h1>
+    <p>
+      Build strong mathematical skills through concepts,
+      formulas, examples and practice. Prepare yourself
+      for IIT Foundation examinations.
+    </p>
+  </section>
+
+  <h2 class="module-section-title">Mathematics syllabus</h2>
+
+  <p class="syllabus-info">
+    Explore all chapters and access individual PDF notes.
+  </p>
+
+  <section class="concept-grid">
+
+    <!-- CHAPTER 1 -->
+    <div class="chapter-card">
+      <h3>01. Number System</h3>
+      <p>Learn natural numbers, whole numbers, integers, rational numbers and irrational numbers.</p>
+      <div class="concept-example">
+        <b>Example:</b> -3 is an integer and 3/4 is a rational number.
+      </div>
+      <div class="chapter-pdf-actions">
+        <a class="pdf-view-btn" href="subject-pdfs/maths/01-number-system.pdf" target="_blank">View PDF</a>
+        <a class="pdf-download-btn" href="subject-pdfs/maths/01-number-system.pdf" download>Download</a>
+      </div>
+      <details class="chapter-preview">
+        <summary>Read PDF here</summary>
+        <iframe src="subject-pdfs/maths/01-number-system.pdf" title="Number System PDF"></iframe>
+      </details>
+    </div>
+
+    <!-- CHAPTER 2 -->
+    <div class="chapter-card">
+      <h3>02. Factors and Multiples</h3>
+      <p>Understand factors, multiples, prime numbers, HCF and LCM.</p>
+      <div class="concept-example">
+        <b>Example:</b> HCF of 12 and 18 is 6.
+      </div>
+      <div class="chapter-pdf-actions">
+        <a class="pdf-view-btn" href="subject-pdfs/maths/02-factors-multiples.pdf" target="_blank">View PDF</a>
+        <a class="pdf-download-btn" href="subject-pdfs/maths/02-factors-multiples.pdf" download>Download</a>
+      </div>
+      <details class="chapter-preview">
+        <summary>Read PDF here</summary>
+        <iframe src="subject-pdfs/maths/02-factors-multiples.pdf" title="Factors and Multiples PDF"></iframe>
+      </details>
+    </div>
+
+    <!-- CHAPTER 3 -->
+    <div class="chapter-card">
+      <h3>03. Fractions and Decimals</h3>
+      <p>Study proper fractions, improper fractions, mixed fractions and decimal operations.</p>
+      <div class="concept-example">
+        <b>Example:</b> 1/2 = 0.5.
+      </div>
+      <div class="chapter-pdf-actions">
+        <a class="pdf-view-btn" href="subject-pdfs/maths/03-fractions-decimals.pdf" target="_blank">View PDF</a>
+        <a class="pdf-download-btn" href="subject-pdfs/maths/03-fractions-decimals.pdf" download>Download</a>
+      </div>
+      <details class="chapter-preview">
+        <summary>Read PDF here</summary>
+        <iframe src="subject-pdfs/maths/03-fractions-decimals.pdf" title="Fractions and Decimals PDF"></iframe>
+      </details>
+    </div>
+
+    <!-- CHAPTER 4 -->
+    <div class="chapter-card">
+      <h3>04. Percentage</h3>
+      <p>Learn percentage calculations, percentage increase and decrease.</p>
+      <div class="concept-example">
+        <b>Example:</b> 20 out of 50 = 40%.
+      </div>
+      <div class="chapter-pdf-actions">
+        <a class="pdf-view-btn" href="subject-pdfs/maths/04-percentage.pdf" target="_blank">View PDF</a>
+        <a class="pdf-download-btn" href="subject-pdfs/maths/04-percentage.pdf" download>Download</a>
+      </div>
+      <details class="chapter-preview">
+        <summary>Read PDF here</summary>
+        <iframe src="subject-pdfs/maths/04-percentage.pdf" title="Percentage PDF"></iframe>
+      </details>
+    </div>
+
+    <!-- CHAPTER 5 -->
+    <div class="chapter-card">
+      <h3>05. Basic Algebra</h3>
+      <p>Understand variables, constants, algebraic expressions and basic operations.</p>
+      <div class="concept-example">
+        <b>Example:</b> x + 5 = 12, therefore x = 7.
+      </div>
+      <div class="chapter-pdf-actions">
+        <a class="pdf-view-btn" href="subject-pdfs/maths/05-basic-algebra.pdf" target="_blank">View PDF</a>
+        <a class="pdf-download-btn" href="subject-pdfs/maths/05-basic-algebra.pdf" download>Download</a>
+      </div>
+      <details class="chapter-preview">
+        <summary>Read PDF here</summary>
+        <iframe src="subject-pdfs/maths/05-basic-algebra.pdf" title="Basic Algebra PDF"></iframe>
+      </details>
+    </div>
+
+    <!-- CHAPTER 6 -->
+    <div class="chapter-card">
+      <h3>06. Linear Equations</h3>
+      <p>Learn how to solve one-variable and simple two-variable linear equations.</p>
+      <div class="concept-example">
+        <b>Example:</b> 2x + 4 = 10, therefore x = 3.
+      </div>
+      <div class="chapter-pdf-actions">
+        <a class="pdf-view-btn" href="subject-pdfs/maths/06-linear-equations.pdf" target="_blank">View PDF</a>
+        <a class="pdf-download-btn" href="subject-pdfs/maths/06-linear-equations.pdf" download>Download</a>
+      </div>
+      <details class="chapter-preview">
+        <summary>Read PDF here</summary>
+        <iframe src="subject-pdfs/maths/06-linear-equations.pdf" title="Linear Equations PDF"></iframe>
+      </details>
+    </div>
+
+    <!-- CHAPTER 7 -->
+    <div class="chapter-card">
+      <h3>07. Polynomials</h3>
+      <p>Study polynomial expressions, degrees, coefficients and operations.</p>
+      <div class="concept-example">
+        <b>Example:</b> x² + 3x + 2 is a polynomial.
+      </div>
+      <div class="chapter-pdf-actions">
+        <a class="pdf-view-btn" href="subject-pdfs/maths/07-polynomials.pdf" target="_blank">View PDF</a>
+        <a class="pdf-download-btn" href="subject-pdfs/maths/07-polynomials.pdf" download>Download</a>
+      </div>
+      <details class="chapter-preview">
+        <summary>Read PDF here</summary>
+        <iframe src="subject-pdfs/maths/07-polynomials.pdf" title="Polynomials PDF"></iframe>
+      </details>
+    </div>
+
+    <!-- CHAPTER 8 -->
+    <div class="chapter-card">
+      <h3>08. Exponents and Powers</h3>
+      <p>Understand laws of exponents, powers and scientific notation.</p>
+      <div class="concept-example">
+        <b>Example:</b> 2³ = 2 × 2 × 2 = 8.
+      </div>
+      <div class="chapter-pdf-actions">
+        <a class="pdf-view-btn" href="subject-pdfs/maths/08-exponents-powers.pdf" target="_blank">View PDF</a>
+        <a class="pdf-download-btn" href="subject-pdfs/maths/08-exponents-powers.pdf" download>Download</a>
+      </div>
+      <details class="chapter-preview">
+        <summary>Read PDF here</summary>
+        <iframe src="subject-pdfs/maths/08-exponents-powers.pdf" title="Exponents PDF"></iframe>
+      </details>
+    </div>
+
+    <!-- CHAPTER 9 -->
+    <div class="chapter-card">
+      <h3>09. Ratio and Proportion</h3>
+      <p>Learn ratios, equivalent ratios and direct and inverse proportion.</p>
+      <div class="concept-example">
+        <b>Example:</b> 2:4 = 1:2.
+      </div>
+      <div class="chapter-pdf-actions">
+        <a class="pdf-view-btn" href="subject-pdfs/maths/09-ratio-proportion.pdf" target="_blank">View PDF</a>
+        <a class="pdf-download-btn" href="subject-pdfs/maths/09-ratio-proportion.pdf" download>Download</a>
+      </div>
+      <details class="chapter-preview">
+        <summary>Read PDF here</summary>
+        <iframe src="subject-pdfs/maths/09-ratio-proportion.pdf" title="Ratio and Proportion PDF"></iframe>
+      </details>
+    </div>
+
+    <!-- CHAPTER 10 -->
+    <div class="chapter-card">
+      <h3>10. Profit and Loss</h3>
+      <p>Understand cost price, selling price, profit, loss and discount.</p>
+      <div class="concept-example">
+        <b>Example:</b> CP = ₹100, SP = ₹120, profit = ₹20.
+      </div>
+      <div class="chapter-pdf-actions">
+        <a class="pdf-view-btn" href="subject-pdfs/maths/10-profit-loss.pdf" target="_blank">View PDF</a>
+        <a class="pdf-download-btn" href="subject-pdfs/maths/10-profit-loss.pdf" download>Download</a>
+      </div>
+      <details class="chapter-preview">
+        <summary>Read PDF here</summary>
+        <iframe src="subject-pdfs/maths/10-profit-loss.pdf" title="Profit and Loss PDF"></iframe>
+      </details>
+    </div>
+
+    <!-- CHAPTER 11 -->
+    <div class="chapter-card">
+      <h3>11. Simple and Compound Interest</h3>
+      <p>Study interest, principal, rate, time and compound interest.</p>
+      <div class="concept-example">
+        <b>Example:</b> SI = (P × R × T) / 100.
+      </div>
+      <div class="chapter-pdf-actions">
+        <a class="pdf-view-btn" href="subject-pdfs/maths/11-interest.pdf" target="_blank">View PDF</a>
+        <a class="pdf-download-btn" href="subject-pdfs/maths/11-interest.pdf" download>Download</a>
+      </div>
+      <details class="chapter-preview">
+        <summary>Read PDF here</summary>
+        <iframe src="subject-pdfs/maths/11-interest.pdf" title="Interest PDF"></iframe>
+      </details>
+    </div>
+
+    <!-- CHAPTER 12 -->
+    <div class="chapter-card">
+      <h3>12. Geometry</h3>
+      <p>Explore points, lines, rays, angles and basic geometrical figures.</p>
+      <div class="concept-example">
+        <b>Example:</b> A straight angle measures 180°.
+      </div>
+      <div class="chapter-pdf-actions">
+        <a class="pdf-view-btn" href="subject-pdfs/maths/12-geometry.pdf" target="_blank">View PDF</a>
+        <a class="pdf-download-btn" href="subject-pdfs/maths/12-geometry.pdf" download>Download</a>
+      </div>
+      <details class="chapter-preview">
+        <summary>Read PDF here</summary>
+        <iframe src="subject-pdfs/maths/12-geometry.pdf" title="Geometry PDF"></iframe>
+      </details>
+    </div>
+
+    <!-- CHAPTER 13 -->
+    <div class="chapter-card">
+      <h3>13. Lines and Angles</h3>
+      <p>Learn parallel lines, perpendicular lines and angle relationships.</p>
+      <div class="concept-example">
+        <b>Example:</b> Complementary angles add up to 90°.
+      </div>
+      <div class="chapter-pdf-actions">
+        <a class="pdf-view-btn" href="subject-pdfs/maths/13-lines-angles.pdf" target="_blank">View PDF</a>
+        <a class="pdf-download-btn" href="subject-pdfs/maths/13-lines-angles.pdf" download>Download</a>
+      </div>
+      <details class="chapter-preview">
+        <summary>Read PDF here</summary>
+        <iframe src="subject-pdfs/maths/13-lines-angles.pdf" title="Lines and Angles PDF"></iframe>
+      </details>
+    </div>
+
+    <!-- CHAPTER 14 -->
+    <div class="chapter-card">
+      <h3>14. Triangles</h3>
+      <p>Study types of triangles, angle properties and congruence.</p>
+      <div class="concept-example">
+        <b>Example:</b> Sum of interior angles = 180°.
+      </div>
+      <div class="chapter-pdf-actions">
+        <a class="pdf-view-btn" href="subject-pdfs/maths/14-triangles.pdf" target="_blank">View PDF</a>
+        <a class="pdf-download-btn" href="subject-pdfs/maths/14-triangles.pdf" download>Download</a>
+      </div>
+      <details class="chapter-preview">
+        <summary>Read PDF here</summary>
+        <iframe src="subject-pdfs/maths/14-triangles.pdf" title="Triangles PDF"></iframe>
+      </details>
+    </div>
+
+    <!-- CHAPTER 15 -->
+    <div class="chapter-card">
+      <h3>15. Quadrilaterals</h3>
+      <p>Understand squares, rectangles, parallelograms and trapeziums.</p>
+      <div class="concept-example">
+        <b>Example:</b> Sum of interior angles = 360°.
+      </div>
+      <div class="chapter-pdf-actions">
+        <a class="pdf-view-btn" href="subject-pdfs/maths/15-quadrilaterals.pdf" target="_blank">View PDF</a>
+        <a class="pdf-download-btn" href="subject-pdfs/maths/15-quadrilaterals.pdf" download>Download</a>
+      </div>
+      <details class="chapter-preview">
+        <summary>Read PDF here</summary>
+        <iframe src="subject-pdfs/maths/15-quadrilaterals.pdf" title="Quadrilaterals PDF"></iframe>
+      </details>
+    </div>
+
+    <!-- CHAPTER 16 -->
+    <div class="chapter-card">
+      <h3>16. Mensuration</h3>
+      <p>Learn perimeter, area, surface area and volume.</p>
+      <div class="concept-example">
+        <b>Example:</b> Area of rectangle = length × breadth.
+      </div>
+      <div class="chapter-pdf-actions">
+        <a class="pdf-view-btn" href="subject-pdfs/maths/16-mensuration.pdf" target="_blank">View PDF</a>
+        <a class="pdf-download-btn" href="subject-pdfs/maths/16-mensuration.pdf" download>Download</a>
+      </div>
+      <details class="chapter-preview">
+        <summary>Read PDF here</summary>
+        <iframe src="subject-pdfs/maths/16-mensuration.pdf" title="Mensuration PDF"></iframe>
+      </details>
+    </div>
+
+    <!-- CHAPTER 17 -->
+    <div class="chapter-card">
+      <h3>17. Coordinate Geometry</h3>
+      <p>Understand Cartesian planes, coordinates and plotting points.</p>
+      <div class="concept-example">
+        <b>Example:</b> (3, 4) represents a point on a coordinate plane.
+      </div>
+      <div class="chapter-pdf-actions">
+        <a class="pdf-view-btn" href="subject-pdfs/maths/17-coordinate-geometry.pdf" target="_blank">View PDF</a>
+        <a class="pdf-download-btn" href="subject-pdfs/maths/17-coordinate-geometry.pdf" download>Download</a>
+      </div>
+      <details class="chapter-preview">
+        <summary>Read PDF here</summary>
+        <iframe src="subject-pdfs/maths/17-coordinate-geometry.pdf" title="Coordinate Geometry PDF"></iframe>
+      </details>
+    </div>
+
+    <!-- CHAPTER 18 -->
+    <div class="chapter-card">
+      <h3>18. Statistics</h3>
+      <p>Study data collection, mean, median, mode and graphs.</p>
+      <div class="concept-example">
+        <b>Example:</b> Mean of 2, 4, 6 = 4.
+      </div>
+      <div class="chapter-pdf-actions">
+        <a class="pdf-view-btn" href="subject-pdfs/maths/18-statistics.pdf" target="_blank">View PDF</a>
+        <a class="pdf-download-btn" href="subject-pdfs/maths/18-statistics.pdf" download>Download</a>
+      </div>
+      <details class="chapter-preview">
+        <summary>Read PDF here</summary>
+        <iframe src="subject-pdfs/maths/18-statistics.pdf" title="Statistics PDF"></iframe>
+      </details>
+    </div>
+
+    <!-- CHAPTER 19 -->
+    <div class="chapter-card">
+      <h3>19. Probability</h3>
+      <p>Learn basic probability and possible outcomes of events.</p>
+      <div class="concept-example">
+        <b>Example:</b> Probability of getting heads = 1/2.
+      </div>
+      <div class="chapter-pdf-actions">
+        <a class="pdf-view-btn" href="subject-pdfs/maths/19-probability.pdf" target="_blank">View PDF</a>
+        <a class="pdf-download-btn" href="subject-pdfs/maths/19-probability.pdf" download>Download</a>
+      </div>
+      <details class="chapter-preview">
+        <summary>Read PDF here</summary>
+        <iframe src="subject-pdfs/maths/19-probability.pdf" title="Probability PDF"></iframe>
+      </details>
+    </div>
+
+    <!-- CHAPTER 20 -->
+    <div class="chapter-card">
+      <h3>20. Number Puzzles</h3>
+      <p>Improve mathematical thinking through number patterns and puzzles.</p>
+      <div class="concept-example">
+        <b>Example:</b> 2, 4, 8, 16, 32...
+      </div>
+      <div class="chapter-pdf-actions">
+        <a class="pdf-view-btn" href="subject-pdfs/maths/20-number-puzzles.pdf" target="_blank">View PDF</a>
+        <a class="pdf-download-btn" href="subject-pdfs/maths/20-number-puzzles.pdf" download>Download</a>
+      </div>
+      <details class="chapter-preview">
+        <summary>Read PDF here</summary>
+        <iframe src="subject-pdfs/maths/20-number-puzzles.pdf" title="Number Puzzles PDF"></iframe>
+      </details>
+    </div>
+
+  </section>
+
+  <div class="module-actions">
+    <a class="btn btn-primary" href="tests.html">
+      Go to practice test →
+    </a>
+
+    <a class="module-back" href="subjects.html">
+      ← Back to all modules
+    </a>
+  </div>
+
+</main>
+
+<footer class="site-footer dashboard-footer">
+  <span>LEARNIFY Learning Platform</span>
+  <span>Learn the basics, step by step.</span>
+</footer>
+
+<script>
+  if (localStorage.getItem("LEARNIFYLoggedIn") !== "true") {
+    window.location.href = "signin.html";
+  }
+
+  function logout() {
+    localStorage.removeItem("LEARNIFYLoggedIn");
+    window.location.href = "signin.html";
+  }
+</script>
+
+</body>
+</html>

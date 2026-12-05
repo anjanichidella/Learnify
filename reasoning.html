@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logical Reasoning Module | LEARNIFY</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      margin-bottom: 35px;
+    }
+
+    .chapter-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chapter-card h3 {
+      margin: 0 0 12px;
+      color: #222;
+    }
+
+    .chapter-card p {
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .concept-example {
+      background: #f4f7ff;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 12px 0;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .pdf-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: auto;
+      padding-top: 15px;
+    }
+
+    .pdf-btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 9px 13px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #2457d6;
+      color: white;
+    }
+
+    .pdf-btn.download {
+      background: #16834a;
+    }
+
+    .pdf-preview {
+      margin-top: 15px;
+    }
+
+    .pdf-preview summary {
+      cursor: pointer;
+      color: #2457d6;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .pdf-preview iframe {
+      width: 100%;
+      height: 300px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .concept-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pdf-btn {
+        flex: 1;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body class="dashboard-page">
+
+  <header class="site-header dashboard-header">
+    <a class="brand" href="subjects.html">
+      <span class="brand-mark">L</span>
+      <span>LEARNIFY</span>
+    </a>
+
+    <nav class="nav-links">
+      <a class="active" href="subjects.html">Modules</a>
+      <a href="tests.html">Practice test</a>
+      <button class="text-button" onclick="logout()">Log out</button>
+    </nav>
+  </header>
+
+  <main class="module-main">
+
+    <section class="module-hero">
+      <span class="eyebrow">LEARNIFY LEARNING MODULE</span>
+      <h1>Logical Reasoning</h1>
+      <p>
+        Develop your logical thinking and problem-solving skills.
+        Learn patterns, relationships, puzzles and analytical reasoning
+        through simple explanations and examples.
+      </p>
+    </section>
+
+    <h2 class="module-section-title">Basic concepts</h2>
+
+    <section class="concept-grid">
+
+      <div class="chapter-card">
+        <h3>1. Number Series</h3>
+        <p>Identify the pattern in a sequence of numbers using addition, subtraction, multiplication or division.</p>
+        <div class="concept-example"><b>Example:</b> 2, 4, 6, 8, __. Answer: 10 (adding 2).</div>
+        <div class="pdf-buttons">
+          <a class="pdf-btn" href="subject-pdfs/reasoning/01-number-series.pdf" target="_blank">View PDF</a>
+          <a class="pdf-btn download" href="subject-pdfs/reasoning/01-number-series.pdf" download>Download</a>
+        </div>
+        <details class="pdf-preview">
+          <summary>Preview PDF</summary>
+          <iframe src="subject-pdfs/reasoning/01-number-series.pdf"></iframe>
+        </details>
+      </div>
+
+      <div class="chapter-card">
+        <h3>2. Alphabet Series</h3>
+        <p>Find the sequence of letters by following alphabetical order or skipping a fixed number of letters.</p>
+        <div class="concept-example"><b>Example:</b> A, C, E, G, __. Answer: I (skipping one letter).</div>
+        <div class="pdf-buttons">
+          <a class="pdf-btn" href="subject-pdfs/reasoning/02-alphabet-series.pdf" target="_blank">View PDF</a>
+          <a class="pdf-btn download" href="subject-pdfs/reasoning/02-alphabet-series.pdf" download>Download</a>
+        </div>
+        <details class="pdf-preview">
+          <summary>Preview PDF</summary>
+          <iframe src="subject-pdfs/reasoning/02-alphabet-series.pdf"></iframe>
+        </details>
+      </div>
+
+      <div class="chapter-card">
+        <h3>3. Odd One Out</h3>
+        <p>Identify the item that does not belong to the common group or category.</p>
+        <div class="concept-example"><b>Example:</b> Apple, Mango, Carrot, Banana. Answer: Carrot.</div>
+        <div class="pdf-buttons">
+          <a class="pdf-btn" href="subject-pdfs/reasoning/03-odd-one-out.pdf" target="_blank">View PDF</a>
+          <a class="pdf-btn download" href="subject-pdfs/reasoning/03-odd-one-out.pdf" download>Download</a>
+        </div>
+        <details class="pdf-preview">
+          <summary>Preview PDF</summary>
+          <iframe src="subject-pdfs/reasoning/03-odd-one-out.pdf"></iframe>
+        </details>
+      </div>
+
+      <div class="chapter-card">
+        <h3>4. Coding and Decoding</h3>
+        <p>Understand how letters or words are changed according to a particular coding rule.</p>
+        <div class="concept-example"><b>Example:</b> If CAT becomes DBU, each letter moves one step forward.</div>
+        <div class="pdf-buttons">
+          <a class="pdf-btn" href="subject-pdfs/reasoning/04-coding-decoding.pdf" target="_blank">View PDF</a>
+          <a class="pdf-btn download" href="subject-pdfs/reasoning/04-coding-decoding.pdf" download>Download</a>
+        </div>
+        <details class="pdf-preview">
+          <summary>Preview PDF</summary>
+          <iframe src="subject-pdfs/reasoning/04-coding-decoding.pdf"></iframe>
+        </details>
+      </div>
+
+      <div class="chapter-card">
+        <h3>5. Direction Sense</h3>
+        <p>Understand directions and track movement using North, South, East and West.</p>
+        <div class="concept-example"><b>Example:</b> If you face North and turn right, you face East.</div>
+        <div class="pdf-buttons">
+          <a class="pdf-btn" href="subject-pdfs/reasoning/05-direction-sense.pdf" target="_blank">View PDF</a>
+          <a class="pdf-btn download" href="subject-pdfs/reasoning/05-direction-sense.pdf" download>Download</a>
+        </div>
+        <details class="pdf-preview">
+          <summary>Preview PDF</summary>
+          <iframe src="subject-pdfs/reasoning/05-direction-sense.pdf"></iframe>
+        </details>
+      </div>
+
+      <div class="chapter-card">
+        <h3>6. Blood Relations</h3>
+        <p>Solve family relationship questions by understanding connections between people.</p>
+        <div class="concept-example"><b>Example:</b> Your father's father is your grandfather.</div>
+        <div class="pdf-buttons">
+          <a class="pdf-btn" href="subject-pdfs/reasoning/06-blood-relations.pdf" target="_blank">View PDF</a>
+          <a class="pdf-btn download" href="subject-pdfs/reasoning/06-blood-relations.pdf" download>Download</a>
+        </div>
+        <details class="pdf-preview">
+          <summary>Preview PDF</summary>
+          <iframe src="subject-pdfs/reasoning/06-blood-relations.pdf"></iframe>
+        </details>
+      </div>
+
+      <div class="chapter-card">
+        <h3>7. Analogy</h3>
+        <p>Find the relationship between two items and apply the same relationship to another pair.</p>
+        <div class="concept-example"><b>Example:</b> Bird : Fly :: Fish : Swim.</div>
+        <div class="pdf-buttons">
+          <a class="pdf-btn" href="subject-pdfs/reasoning/07-analogy.pdf" target="_blank">View PDF</a>
+          <a class="pdf-btn download" href="subject-pdfs/reasoning/07-analogy.pdf" download>Download</a>
+        </div>
+        <details class="pdf-preview">
+          <summary>Preview PDF</summary>
+          <iframe src="subject-pdfs/reasoning/07-analogy.pdf"></iframe>
+        </details>
+      </div>
+
+      <div class="chapter-card">
+        <h3>8. Classification</h3>
+        <p>Group objects based on their common properties, features or relationships.</p>
+        <div class="concept-example"><b>Example:</b> Rose, Lotus, Lily, Tiger. Tiger belongs to a different category.</div>
+        <div class="pdf-buttons">
+          <a class="pdf-btn" href="subject-pdfs/reasoning/08-classification.pdf" target="_blank">View PDF</a>
+          <a class="pdf-btn download" href="subject-pdfs/reasoning/08-classification.pdf" download>Download</a>
+        </div>
+        <details class="pdf-preview">
+          <summary>Preview PDF</summary>
+          <iframe src="subject-pdfs/reasoning/08-classification.pdf"></iframe>
+        </details>
+      </div>
+
+      <div class="chapter-card">
+        <h3>9. Ranking and Order</h3>
+        <p>Find the position of a person or object based on rank, height, age or other comparisons.</p>
+        <div class="concept-example"><b>Example:</b> If Ravi is 3rd from the top in a class, his position is 3.</div>
+        <div class="pdf-buttons">
+          <a class="pdf-btn" href="subject-pdfs/reasoning/09-ranking-order.pdf" target="_blank">View PDF</a>
+          <a class="pdf-btn download" href="subject-pdfs/reasoning/09-ranking-order.pdf" download>Download</a>
+        </div>
+        <details class="pdf-preview">
+          <summary>Preview PDF</summary>
+          <iframe src="subject-pdfs/reasoning/09-ranking-order.pdf"></iframe>
+        </details>
+      </div>
+
+      <div class="chapter-card">
+        <h3>10. Mathematical Operations</h3>
+        <p>Understand questions where mathematical symbols are replaced or their meanings are changed.</p>
+        <div class="concept-example"><b>Example:</b> If + means ×, then 3 + 4 = 12.</div>
+        <div class="pdf-buttons">
+          <a class="pdf-btn" href="subject-pdfs/reasoning/10-mathematical-operations.pdf" target="_blank">View PDF</a>
+          <a class="pdf-btn download" href="subject-pdfs/reasoning/10-mathematical-operations.pdf" download>Download</a>
+        </div>
+        <details class="pdf-preview">
+          <summary>Preview PDF</summary>
+          <iframe src="subject-pdfs/reasoning/10-mathematical-operations.pdf"></iframe>
+        </details>
+      </div>
+
+      <div class="chapter-card">
+        <h3>11. Calendar</h3>
+        <p>Learn to solve questions related to days, dates, weeks, months and leap years.</p>
+        <div class="concept-example"><b>Example:</b> A week contains 7 days.</div>
+        <div class="pdf-buttons">
+          <a class="pdf-btn" href="subject-pdfs/reasoning/11-calendar.pdf" target="_blank">View PDF</a>
+          <a class="pdf-btn download" href="subject-pdfs/reasoning/11-calendar.pdf" download>Download</a>
+        </div>
+        <details class="pdf-preview">
+          <summary>Preview PDF</summary>
+          <iframe src="subject-pdfs/reasoning/11-calendar.pdf"></iframe>
+        </details>
+      </div>
+
+      <div class="chapter-card">
+        <h3>12. Clock</h3>
+        <p>Understand the movement of clock hands and solve basic time and angle problems.</p>
+        <div class="concept-example"><b>Example:</b> The minute hand completes one full rotation in 60 minutes.</div>
+        <div class="pdf-buttons">
+          <a class="pdf-btn" href="subject-pdfs/reasoning/12-clock.pdf" target="_blank">View PDF</a>
+          <a class="pdf-btn download" href="subject-pdfs/reasoning/12-clock.pdf" download>Download</a>
+        </div>
+        <details class="pdf-preview">
+          <summary>Preview PDF</summary>
+          <iframe src="subject-pdfs/reasoning/12-clock.pdf"></iframe>
+        </details>
+      </div>
+
+      <div class="chapter-card">
+        <h3>13. Syllogisms</h3>
+        <p>Use given statements to decide whether a conclusion logically follows.</p>
+        <div class="concept-example"><b>Example:</b> All cats are animals. All animals need food. Therefore, all cats need food.</div>
+        <div class="pdf-buttons">
+          <a class="pdf-btn" href="subject-pdfs/reasoning/13-syllogisms.pdf" target="_blank">View PDF</a>
+          <a class="pdf-btn download" href="subject-pdfs/reasoning/13-syllogisms.pdf" download>Download</a>
+        </div>
+        <details class="pdf-preview">
+          <summary>Preview PDF</summary>
+          <iframe src="subject-pdfs/reasoning/13-syllogisms.pdf"></iframe>
+        </details>
+      </div>
+
+      <div class="chapter-card">
+        <h3>14. Venn Diagrams</h3>
+        <p>Represent relationships between different groups using circles and overlapping regions.</p>
+        <div class="concept-example"><b>Example:</b> A Venn diagram can show the relationship between students and athletes.</div>
+        <div class="pdf-buttons">
+          <a class="pdf-btn" href="subject-pdfs/reasoning/14-venn-diagrams.pdf" target="_blank">View PDF</a>
+          <a class="pdf-btn download" href="subject-pdfs/reasoning/14-venn-diagrams.pdf" download>Download</a>
+        </div>
+        <details class="pdf-preview">
+          <summary>Preview PDF</summary>
+          <iframe src="subject-pdfs/reasoning/14-venn-diagrams.pdf"></iframe>
+        </details>
+      </div>
+
+      <div class="chapter-card">
+        <h3>15. Seating Arrangement</h3>
+        <p>Arrange people in a row or circle using the conditions provided in a question.</p>
+        <div class="concept-example"><b>Example:</b> If A sits to the left of B, place A before B in a row arrangement.</div>
+        <div class="pdf-buttons">
+          <a class="pdf-btn" href="subject-pdfs/reasoning/15-seating-arrangement.pdf" target="_blank">View PDF</a>
+          <a class="pdf-btn download" href="subject-pdfs/reasoning/15-seating-arrangement.pdf" download>Download</a>
+        </div>
+        <details class="pdf-preview">
+          <summary>Preview PDF</summary>
+          <iframe src="subject-pdfs/reasoning/15-seating-arrangement.pdf"></iframe>
+        </details>
+      </div>
+
+      <div class="chapter-card">
+        <h3>16. Puzzles</h3>
+        <p>Use clues and logical thinking to solve problems involving people, objects and positions.</p>
+        <div class="concept-example"><b>Example:</b> Use clues about three friends and their favourite colours to match each friend with a colour.</div>
+        <div class="pdf-buttons">
+          <a class="pdf-btn" href="subject-pdfs/reasoning/16-puzzles.pdf" target="_blank">View PDF</a>
+          <a class="pdf-btn download" href="subject-pdfs/reasoning/16-puzzles.pdf" download>Download</a>
+        </div>
+        <details class="pdf-preview">
+          <summary>Preview PDF</summary>
+          <iframe src="subject-pdfs/reasoning/16-puzzles.pdf"></iframe>
+        </details>
+      </div>
+
+      <div class="chapter-card">
+        <h3>17. Data Sufficiency</h3>
+        <p>Decide whether the given information is enough to answer a particular question.</p>
+        <div class="concept-example"><b>Example:</b> To find a person's age, check whether the given statements provide enough information.</div>
+        <div class="pdf-buttons">
+          <a class="pdf-btn" href="subject-pdfs/reasoning/17-data-sufficiency.pdf" target="_blank">View PDF</a>
+          <a class="pdf-btn download" href="subject-pdfs/reasoning/17-data-sufficiency.pdf" download>Download</a>
+        </div>
+        <details class="pdf-preview">
+          <summary>Preview PDF</summary>
+          <iframe src="subject-pdfs/reasoning/17-data-sufficiency.pdf"></iframe>
+        </details>
+      </div>
+
+      <div class="chapter-card">
+        <h3>18. Statement and Conclusion</h3>
+        <p>Read a statement carefully and identify which conclusions logically follow from it.</p>
+        <div class="concept-example"><b>Example:</b> Statement: All students must attend class. Conclusion: Students are expected to attend class.</div>
+        <div class="pdf-buttons">
+          <a class="pdf-btn" href="subject-pdfs/reasoning/18-statement-conclusion.pdf" target="_blank">View PDF</a>
+          <a class="pdf-btn download" href="subject-pdfs/reasoning/18-statement-conclusion.pdf" download>Download</a>
+        </div>
+        <details class="pdf-preview">
+          <summary>Preview PDF</summary>
+          <iframe src="subject-pdfs/reasoning/18-statement-conclusion.pdf"></iframe>
+        </details>
+      </div>
+
+      <div class="chapter-card">
+        <h3>19. Mirror and Water Images</h3>
+        <p>Understand how letters, numbers and simple shapes appear when reflected in a mirror or water.</p>
+        <div class="concept-example"><b>Example:</b> A mirror image reverses the left and right sides of an object.</div>
+        <div class="pdf-buttons">
+          <a class="pdf-btn" href="subject-pdfs/reasoning/19-mirror-water-images.pdf" target="_blank">View PDF</a>
+          <a class="pdf-btn download" href="subject-pdfs/reasoning/19-mirror-water-images.pdf" download>Download</a>
+        </div>
+        <details class="pdf-preview">
+          <summary>Preview PDF</summary>
+          <iframe src="subject-pdfs/reasoning/19-mirror-water-images.pdf"></iframe>
+        </details>
+      </div>
+
+      <div class="chapter-card">
+        <h3>20. Non-Verbal Reasoning</h3>
+        <p>Solve visual reasoning questions using shapes, figures, patterns and diagrams.</p>
+        <div class="concept-example"><b>Example:</b> Identify the next figure in a sequence by observing how its shape changes.</div>
+        <div class="pdf-buttons">
+          <a class="pdf-btn" href="subject-pdfs/reasoning/20-non-verbal-reasoning.pdf" target="_blank">View PDF</a>
+          <a class="pdf-btn download" href="subject-pdfs/reasoning/20-non-verbal-reasoning.pdf" download>Download</a>
+        </div>
+        <details class="pdf-preview">
+          <summary>Preview PDF</summary>
+          <iframe src="subject-pdfs/reasoning/20-non-verbal-reasoning.pdf"></iframe>
+        </details>
+      </div>
+
+    </section>
+
+    <div class="module-actions">
+      <a class="btn btn-primary" href="tests.html">Go to practice test →</a>
+      <a class="module-back" href="subjects.html">← Back to all modules</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer dashboard-footer">
+    <span>LEARNIFY Learning Platform</span>
+    <span>Learn the basics, step by step.</span>
+  </footer>
+
+  <script>
+    if (localStorage.getItem("LEARNIFYLoggedIn") !== "true") {
+      window.location.href = "signin.html";
+    }
+
+    function logout() {
+      localStorage.removeItem("LEARNIFYLoggedIn");
+      window.location.href = "signin.html";
+    }
+  </script>
+
+</body>
+</html>

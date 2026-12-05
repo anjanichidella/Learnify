@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subjects | LEARNIFY</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+  <header class="site-header dashboard-header">
+    <a class="brand" href="subjects.html">
+      <span class="brand-mark">L</span>
+      <span>LEARNIFY</span>
+    </a>
+
+    <nav class="nav-links">
+      <a class="active" href="subjects.html">Subjects</a>
+      <a href="tests.html">Practice test</a>
+      <button class="text-button" onclick="logout()">Log out</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-main">
+
+    <section class="welcome-banner">
+      <div>
+        <span class="eyebrow">STUDENT DASHBOARD</span>
+        <h1>Welcome, <span id="studentName">Student</span>.</h1>
+        <p>Choose a subject and continue building your foundation.</p>
+      </div>
+      <div class="welcome-mark">U.</div>
+    </section>
+
+    <section class="dashboard-stats">
+
+      <div class="stat-card">
+        <span>AVAILABLE SUBJECTS</span>
+        <strong>04</strong>
+        <small>Core learning areas</small>
+      </div>
+
+      <div class="stat-card">
+        <span>AVAILABLE CHAPTERS</span>
+        <strong>75</strong>
+        <small>Across all four subjects</small>
+      </div>
+
+      <div class="stat-card">
+        <span>SUBJECT-WISE TESTS</span>
+        <strong>04</strong>
+        <small>Test your understanding</small>
+      </div>
+
+      <div class="stat-card">
+        <span>LAST TEST SCORE</span>
+        <strong id="lastScore">—</strong>
+        <small id="scoreNote">Attempt a test to see your score</small>
+      </div>
+
+    </section>
+
+    <div class="section-heading dashboard-heading">
+      <div>
+        <span class="eyebrow">YOUR LEARNING LIBRARY</span>
+        <h2>Explore subjects</h2>
+      </div>
+      <a class="btn btn-primary" href="tests.html">Take practice test →</a>
+    </div>
+
+    <section class="learning-grid">
+
+      <article class="learning-card">
+        <div class="learning-card-top">
+          <span class="subject-icon math-icon">∑</span>
+          <span class="topic-label">20 CHAPTERS</span>
+        </div>
+        <h3>Mathematics</h3>
+        <p>Develop numerical ability and solve problems with confidence.</p>
+        <ul>
+          <li>Number System</li>
+          <li>Algebra and Geometry</li>
+          <li>Calculations and Percentage</li>
+        </ul>
+        <a class="subject-open-link" href="mathematics.html">
+          Open Mathematics module →
+        </a>
+      </article>
+
+      <article class="learning-card">
+        <div class="learning-card-top">
+          <span class="subject-icon physics-icon">⌁</span>
+          <span class="topic-label">20 CHAPTERS</span>
+        </div>
+        <h3>Physics</h3>
+        <p>Understand how the physical world works through key principles.</p>
+        <ul>
+          <li>Motion and Force</li>
+          <li>Work and Energy</li>
+          <li>Light and Sound</li>
+        </ul>
+        <a class="subject-open-link" href="physics.html">
+          Open Physics module →
+        </a>
+      </article>
+
+      <article class="learning-card">
+        <div class="learning-card-top">
+          <span class="subject-icon chemistry-icon">⚗</span>
+          <span class="topic-label">15 CHAPTERS</span>
+        </div>
+        <h3>Chemistry</h3>
+        <p>Explore matter, its structure and the changes it undergoes.</p>
+        <ul>
+          <li>Atoms and Molecules</li>
+          <li>Elements and Periodic Table</li>
+          <li>Acids, Bases and Reactions</li>
+        </ul>
+        <a class="subject-open-link" href="chemistry.html">
+          Open Chemistry module →
+        </a>
+      </article>
+
+      <article class="learning-card">
+        <div class="learning-card-top">
+          <span class="subject-icon logic-icon">◇</span>
+          <span class="topic-label">20 CHAPTERS</span>
+        </div>
+        <h3>Logical Reasoning</h3>
+        <p>Improve your ability to recognise patterns and think clearly.</p>
+        <ul>
+          <li>Number Series and Patterns</li>
+          <li>Puzzles and Directions</li>
+          <li>Analytical Reasoning</li>
+        </ul>
+        <a class="subject-open-link" href="reasoning.html">
+          Open Logical Reasoning module →
+        </a>
+      </article>
+
+    </section>
+
+    <section class="practice-callout">
+      <div>
+        <span class="eyebrow">READY TO CHECK YOUR PROGRESS?</span>
+        <h2>Put your learning into practice.</h2>
+        <p>Choose a subject-wise test and review your score after submission.</p>
+      </div>
+      <a class="btn btn-light" href="tests.html">
+        Start practice test →
+      </a>
+    </section>
+
+  </main>
+
+  <footer class="site-footer dashboard-footer">
+    <span>LEARNIFY Learning Platform</span>
+    <span>Keep learning, one topic at a time.</span>
+  </footer>
+
+  <script>
+    if (localStorage.getItem("LEARNIFYLoggedIn") !== "true") {
+      window.location.href = "signin.html";
+    }
+
+    document.getElementById("studentName").textContent =
+      localStorage.getItem("LEARNIFYName") || "Student";
+
+    const score = localStorage.getItem("LEARNIFYLastScore");
+    const subject = localStorage.getItem("LEARNIFYLastSubject");
+
+    if (score !== null) {
+      document.getElementById("lastScore").textContent = score + "/10";
+      document.getElementById("scoreNote").textContent =
+        subject ? "Latest test: " + subject : "Most recent attempt";
+    }
+
+    function logout() {
+      localStorage.removeItem("LEARNIFYLoggedIn");
+      window.location.href = "signin.html";
+    }
+  </script>
+
+</body>
+</html>

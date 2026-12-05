@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics Module | LEARNIFY</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.chapter-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chapter-card h3 {
+  margin: 0;
+  color: #1e293b;
+}
+
+.chapter-card p {
+  color: #64748b;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.concept-example {
+  background: #eff6ff;
+  padding: 12px;
+  border-radius: 8px;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.chapter-pdf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.chapter-pdf-actions a {
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.pdf-view-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.pdf-download-btn {
+  background: #f1f5f9;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+}
+
+.chapter-preview summary {
+  color: #2563eb;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.chapter-preview iframe {
+  width: 100%;
+  height: 350px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+.syllabus-info {
+  margin: 20px 0;
+  color: #64748b;
+}
+
+@media(max-width:600px) {
+  .chapter-pdf-actions a {
+    flex: 1;
+  }
+
+  .chapter-preview iframe {
+    height: 280px;
+  }
+}
+</style>
+</head>
+
+<body class="dashboard-page">
+
+<header class="site-header dashboard-header">
+  <a class="brand" href="subjects.html">
+    <span class="brand-mark">L</span>
+    <span>LEARNIFY</span>
+  </a>
+
+  <nav class="nav-links">
+    <a class="active" href="subjects.html">Modules</a>
+    <a href="tests.html">Practice test</a>
+    <button class="text-button" onclick="logout()">Log out</button>
+  </nav>
+</header>
+
+<main class="module-main">
+
+<section class="module-hero">
+  <span class="eyebrow">LEARNIFY LEARNING MODULE</span>
+  <h1>Physics</h1>
+  <p>
+    Explore the fascinating world of physics.
+    Understand motion, forces, energy, electricity,
+    light and the laws of nature through concepts
+    and practical examples.
+  </p>
+</section>
+
+<h2 class="module-section-title">Physics syllabus</h2>
+
+<p class="syllabus-info">
+  Explore all chapters and access individual PDF notes.
+</p>
+
+<section class="concept-grid">
+
+<!-- 1 -->
+<div class="chapter-card">
+<h3>01. Measurement and Units</h3>
+<p>Understand physical quantities, SI units, measurement and unit conversions.</p>
+<div class="concept-example"><b>Example:</b> 100 centimetres = 1 metre.</div>
+<div class="chapter-pdf-actions">
+<a class="pdf-view-btn" href="subject-pdfs/physics/01-measurement-units.pdf" target="_blank">View PDF</a>
+<a class="pdf-download-btn" href="subject-pdfs/physics/01-measurement-units.pdf" download>Download</a>
+</div>
+<details class="chapter-preview">
+<summary>Read PDF here</summary>
+<iframe src="subject-pdfs/physics/01-measurement-units.pdf" title="Measurement PDF"></iframe>
+</details>
+</div>
+
+<!-- 2 -->
+<div class="chapter-card">
+<h3>02. Motion</h3>
+<p>Learn distance, displacement, speed, velocity and acceleration.</p>
+<div class="concept-example"><b>Example:</b> Speed = Distance / Time.</div>
+<div class="chapter-pdf-actions">
+<a class="pdf-view-btn" href="subject-pdfs/physics/02-motion.pdf" target="_blank">View PDF</a>
+<a class="pdf-download-btn" href="subject-pdfs/physics/02-motion.pdf" download>Download</a>
+</div>
+<details class="chapter-preview">
+<summary>Read PDF here</summary>
+<iframe src="subject-pdfs/physics/02-motion.pdf" title="Motion PDF"></iframe>
+</details>
+</div>
+
+<!-- 3 -->
+<div class="chapter-card">
+<h3>03. Force and Laws of Motion</h3>
+<p>Study Newton's laws, inertia, momentum and the effects of force.</p>
+<div class="concept-example"><b>Example:</b> Force = Mass × Acceleration.</div>
+<div class="chapter-pdf-actions">
+<a class="pdf-view-btn" href="subject-pdfs/physics/03-force-laws.pdf" target="_blank">View PDF</a>
+<a class="pdf-download-btn" href="subject-pdfs/physics/03-force-laws.pdf" download>Download</a>
+</div>
+<details class="chapter-preview">
+<summary>Read PDF here</summary>
+<iframe src="subject-pdfs/physics/03-force-laws.pdf" title="Force PDF"></iframe>
+</details>
+</div>
+
+<!-- 4 -->
+<div class="chapter-card">
+<h3>04. Work, Power and Energy</h3>
+<p>Understand work, power, kinetic energy and potential energy.</p>
+<div class="concept-example"><b>Example:</b> Power = Work / Time.</div>
+<div class="chapter-pdf-actions">
+<a class="pdf-view-btn" href="subject-pdfs/physics/04-work-energy.pdf" target="_blank">View PDF</a>
+<a class="pdf-download-btn" href="subject-pdfs/physics/04-work-energy.pdf" download>Download</a>
+</div>
+<details class="chapter-preview">
+<summary>Read PDF here</summary>
+<iframe src="subject-pdfs/physics/04-work-energy.pdf" title="Work and Energy PDF"></iframe>
+</details>
+</div>
+
+<!-- 5 -->
+<div class="chapter-card">
+<h3>05. Gravitation</h3>
+<p>Learn gravitational force, gravity, mass and weight.</p>
+<div class="concept-example"><b>Example:</b> Objects fall towards Earth due to gravity.</div>
+<div class="chapter-pdf-actions">
+<a class="pdf-view-btn" href="subject-pdfs/physics/05-gravitation.pdf" target="_blank">View PDF</a>
+<a class="pdf-download-btn" href="subject-pdfs/physics/05-gravitation.pdf" download>Download</a>
+</div>
+<details class="chapter-preview">
+<summary>Read PDF here</summary>
+<iframe src="subject-pdfs/physics/05-gravitation.pdf" title="Gravitation PDF"></iframe>
+</details>
+</div>
+
+<!-- 6 -->
+<div class="chapter-card">
+<h3>06. Pressure</h3>
+<p>Understand pressure in solids, liquids and gases.</p>
+<div class="concept-example"><b>Example:</b> Pressure = Force / Area.</div>
+<div class="chapter-pdf-actions">
+<a class="pdf-view-btn" href="subject-pdfs/physics/06-pressure.pdf" target="_blank">View PDF</a>
+<a class="pdf-download-btn" href="subject-pdfs/physics/06-pressure.pdf" download>Download</a>
+</div>
+<details class="chapter-preview">
+<summary>Read PDF here</summary>
+<iframe src="subject-pdfs/physics/06-pressure.pdf" title="Pressure PDF"></iframe>
+</details>
+</div>
+
+<!-- 7 -->
+<div class="chapter-card">
+<h3>07. Density and Buoyancy</h3>
+<p>Study density, relative density, buoyant force and Archimedes' principle.</p>
+<div class="concept-example"><b>Example:</b> Density = Mass / Volume.</div>
+<div class="chapter-pdf-actions">
+<a class="pdf-view-btn" href="subject-pdfs/physics/07-density-buoyancy.pdf" target="_blank">View PDF</a>
+<a class="pdf-download-btn" href="subject-pdfs/physics/07-density-buoyancy.pdf" download>Download</a>
+</div>
+<details class="chapter-preview">
+<summary>Read PDF here</summary>
+<iframe src="subject-pdfs/physics/07-density-buoyancy.pdf" title="Density PDF"></iframe>
+</details>
+</div>
+
+<!-- 8 -->
+<div class="chapter-card">
+<h3>08. Heat and Temperature</h3>
+<p>Learn heat transfer, temperature scales and thermal expansion.</p>
+<div class="concept-example"><b>Example:</b> Heat flows from a hotter object to a colder one.</div>
+<div class="chapter-pdf-actions">
+<a class="pdf-view-btn" href="subject-pdfs/physics/08-heat-temperature.pdf" target="_blank">View PDF</a>
+<a class="pdf-download-btn" href="subject-pdfs/physics/08-heat-temperature.pdf" download>Download</a>
+</div>
+<details class="chapter-preview">
+<summary>Read PDF here</summary>
+<iframe src="subject-pdfs/physics/08-heat-temperature.pdf" title="Heat PDF"></iframe>
+</details>
+</div>
+
+<!-- 9 -->
+<div class="chapter-card">
+<h3>09. Light</h3>
+<p>Understand the nature of light, shadows and basic optical phenomena.</p>
+<div class="concept-example"><b>Example:</b> Light travels in a straight line in a uniform medium.</div>
+<div class="chapter-pdf-actions">
+<a class="pdf-view-btn" href="subject-pdfs/physics/09-light.pdf" target="_blank">View PDF</a>
+<a class="pdf-download-btn" href="subject-pdfs/physics/09-light.pdf" download>Download</a>
+</div>
+<details class="chapter-preview">
+<summary>Read PDF here</summary>
+<iframe src="subject-pdfs/physics/09-light.pdf" title="Light PDF"></iframe>
+</details>
+</div>
+
+<!-- 10 -->
+<div class="chapter-card">
+<h3>10. Sound</h3>
+<p>Explore vibrations, sound waves, frequency, amplitude and echo.</p>
+<div class="concept-example"><b>Example:</b> A vibrating tuning fork produces sound.</div>
+<div class="chapter-pdf-actions">
+<a class="pdf-view-btn" href="subject-pdfs/physics/10-sound.pdf" target="_blank">View PDF</a>
+<a class="pdf-download-btn" href="subject-pdfs/physics/10-sound.pdf" download>Download</a>
+</div>
+<details class="chapter-preview">
+<summary>Read PDF here</summary>
+<iframe src="subject-pdfs/physics/10-sound.pdf" title="Sound PDF"></iframe>
+</details>
+</div>
+
+<!-- 11 -->
+<div class="chapter-card">
+<h3>11. Electricity</h3>
+<p>Learn electric charge, current, voltage, resistance and simple circuits.</p>
+<div class="concept-example"><b>Example:</b> Current = Charge / Time.</div>
+<div class="chapter-pdf-actions">
+<a class="pdf-view-btn" href="subject-pdfs/physics/11-electricity.pdf" target="_blank">View PDF</a>
+<a class="pdf-download-btn" href="subject-pdfs/physics/11-electricity.pdf" download>Download</a>
+</div>
+<details class="chapter-preview">
+<summary>Read PDF here</summary>
+<iframe src="subject-pdfs/physics/11-electricity.pdf" title="Electricity PDF"></iframe>
+</details>
+</div>
+
+<!-- 12 -->
+<div class="chapter-card">
+<h3>12. Magnetism</h3>
+<p>Study magnets, magnetic poles, magnetic fields and electromagnets.</p>
+<div class="concept-example"><b>Example:</b> A compass needle aligns with Earth's magnetic field.</div>
+<div class="chapter-pdf-actions">
+<a class="pdf-view-btn" href="subject-pdfs/physics/12-magnetism.pdf" target="_blank">View PDF</a>
+<a class="pdf-download-btn" href="subject-pdfs/physics/12-magnetism.pdf" download>Download</a>
+</div>
+<details class="chapter-preview">
+<summary>Read PDF here</summary>
+<iframe src="subject-pdfs/physics/12-magnetism.pdf" title="Magnetism PDF"></iframe>
+</details>
+</div>
+
+<!-- 13 -->
+<div class="chapter-card">
+<h3>13. Simple Machines</h3>
+<p>Understand levers, pulleys, inclined planes and mechanical advantage.</p>
+<div class="concept-example"><b>Example:</b> A pulley can help lift a load.</div>
+<div class="chapter-pdf-actions">
+<a class="pdf-view-btn" href="subject-pdfs/physics/13-simple-machines.pdf" target="_blank">View PDF</a>
+<a class="pdf-download-btn" href="subject-pdfs/physics/13-simple-machines.pdf" download>Download</a>
+</div>
+<details class="chapter-preview">
+<summary>Read PDF here</summary>
+<iframe src="subject-pdfs/physics/13-simple-machines.pdf" title="Simple Machines PDF"></iframe>
+</details>
+</div>
+
+<!-- 14 -->
+<div class="chapter-card">
+<h3>14. Reflection of Light</h3>
+<p>Study laws of reflection and image formation by mirrors.</p>
+<div class="concept-example"><b>Example:</b> Angle of incidence equals angle of reflection.</div>
+<div class="chapter-pdf-actions">
+<a class="pdf-view-btn" href="subject-pdfs/physics/14-reflection.pdf" target="_blank">View PDF</a>
+<a class="pdf-download-btn" href="subject-pdfs/physics/14-reflection.pdf" download>Download</a>
+</div>
+<details class="chapter-preview">
+<summary>Read PDF here</summary>
+<iframe src="subject-pdfs/physics/14-reflection.pdf" title="Reflection PDF"></iframe>
+</details>
+</div>
+
+<!-- 15 -->
+<div class="chapter-card">
+<h3>15. Refraction of Light</h3>
+<p>Learn how light changes direction when passing between different media.</p>
+<div class="concept-example"><b>Example:</b> A pencil in water can appear bent.</div>
+<div class="chapter-pdf-actions">
+<a class="pdf-view-btn" href="subject-pdfs/physics/15-refraction.pdf" target="_blank">View PDF</a>
+<a class="pdf-download-btn" href="subject-pdfs/physics/15-refraction.pdf" download>Download</a>
+</div>
+<details class="chapter-preview">
+<summary>Read PDF here</summary>
+<iframe src="subject-pdfs/physics/15-refraction.pdf" title="Refraction PDF"></iframe>
+</details>
+</div>
+
+<!-- 16 -->
+<div class="chapter-card">
+<h3>16. Human Eye</h3>
+<p>Understand the structure of the human eye and basic vision concepts.</p>
+<div class="concept-example"><b>Example:</b> The retina receives the image formed by the eye's lens.</div>
+<div class="chapter-pdf-actions">
+<a class="pdf-view-btn" href="subject-pdfs/physics/16-human-eye.pdf" target="_blank">View PDF</a>
+<a class="pdf-download-btn" href="subject-pdfs/physics/16-human-eye.pdf" download>Download</a>
+</div>
+<details class="chapter-preview">
+<summary>Read PDF here</summary>
+<iframe src="subject-pdfs/physics/16-human-eye.pdf" title="Human Eye PDF"></iframe>
+</details>
+</div>
+
+<!-- 17 -->
+<div class="chapter-card">
+<h3>17. Waves</h3>
+<p>Study transverse and longitudinal waves, wavelength and frequency.</p>
+<div class="concept-example"><b>Example:</b> Frequency is the number of oscillations per second.</div>
+<div class="chapter-pdf-actions">
+<a class="pdf-view-btn" href="subject-pdfs/physics/17-waves.pdf" target="_blank">View PDF</a>
+<a class="pdf-download-btn" href="subject-pdfs/physics/17-waves.pdf" download>Download</a>
+</div>
+<details class="chapter-preview">
+<summary>Read PDF here</summary>
+<iframe src="subject-pdfs/physics/17-waves.pdf" title="Waves PDF"></iframe>
+</details>
+</div>
+
+<!-- 18 -->
+<div class="chapter-card">
+<h3>18. States of Matter</h3>
+<p>Explore solids, liquids, gases and changes of state.</p>
+<div class="concept-example"><b>Example:</b> Ice changes into liquid water when heated.</div>
+<div class="chapter-pdf-actions">
+<a class="pdf-view-btn" href="subject-pdfs/physics/18-states-of-matter.pdf" target="_blank">View PDF</a>
+<a class="pdf-download-btn" href="subject-pdfs/physics/18-states-of-matter.pdf" download>Download</a>
+</div>
+<details class="chapter-preview">
+<summary>Read PDF here</summary>
+<iframe src="subject-pdfs/physics/18-states-of-matter.pdf" title="States of Matter PDF"></iframe>
+</details>
+</div>
+
+<!-- 19 -->
+<div class="chapter-card">
+<h3>19. Floating and Sinking</h3>
+<p>Understand buoyancy and why objects float or sink in fluids.</p>
+<div class="concept-example"><b>Example:</b> A wooden block generally floats on water.</div>
+<div class="chapter-pdf-actions">
+<a class="pdf-view-btn" href="subject-pdfs/physics/19-floating-sinking.pdf" target="_blank">View PDF</a>
+<a class="pdf-download-btn" href="subject-pdfs/physics/19-floating-sinking.pdf" download>Download</a>
+</div>
+<details class="chapter-preview">
+<summary>Read PDF here</summary>
+<iframe src="subject-pdfs/physics/19-floating-sinking.pdf" title="Floating and Sinking PDF"></iframe>
+</details>
+</div>
+
+<!-- 20 -->
+<div class="chapter-card">
+<h3>20. Universe and Solar System</h3>
+<p>Explore planets, stars, satellites and the solar system.</p>
+<div class="concept-example"><b>Example:</b> Earth revolves around the Sun.</div>
+<div class="chapter-pdf-actions">
+<a class="pdf-view-btn" href="subject-pdfs/physics/20-universe.pdf" target="_blank">View PDF</a>
+<a class="pdf-download-btn" href="subject-pdfs/physics/20-universe.pdf" download>Download</a>
+</div>
+<details class="chapter-preview">
+<summary>Read PDF here</summary>
+<iframe src="subject-pdfs/physics/20-universe.pdf" title="Universe PDF"></iframe>
+</details>
+</div>
+
+</section>
+
+<div class="module-actions">
+<a class="btn btn-primary" href="tests.html">
+Go to practice test →
+</a>
+
+<a class="module-back" href="subjects.html">
+← Back to all modules
+</a>
+</div>
+
+</main>
+
+<footer class="site-footer dashboard-footer">
+<span>LEARNIFY Learning Platform</span>
+<span>Learn the basics, step by step.</span>
+</footer>
+
+<script>
+if (localStorage.getItem("LEARNIFYLoggedIn") !== "true") {
+  window.location.href = "signin.html";
+}
+
+function logout() {
+  localStorage.removeItem("LEARNIFYLoggedIn");
+  window.location.href = "signin.html";
+}
+</script>
+
+</body>
+</html>
